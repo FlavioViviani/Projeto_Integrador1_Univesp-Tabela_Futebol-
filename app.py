@@ -155,7 +155,7 @@ if not df_partidas_edit.empty:
     conn_del.close()
 
     if not df_del.empty:
-        opcoes_del = df_del.apply(lambda x: f"'ID: {x['id']} | Data: {x['data']} | Vencedor: {x['campeao']}", axis=1)
+        opcoes_del = df_del.apply(lambda x: f"ID: {x['id']} | Data: {x['data']} | Vencedor: {x['campeao']}", axis=1)
         escolha_del = st.sidebar.selectbox("Selecionar Rodada para Excluir", options=opcoes_del.values)
 
         if st.sidebar.button("EXCLUIR RODADA SELECIONADA"):
@@ -225,6 +225,7 @@ if not df_stats.empty:
     tabela_geral = tabela_geral.sort_values(by=['titulos', 'gols', 'jogos'], ascending=[False,False,True])
 else:
     tabela_geral = pd.DataFrame(columns = ['jogador', 'titulos', 'gols', 'jogos'])
+    titulo_secao = "🏆 Classificação Geral"
 
 st.header(titulo_secao)
 st.dataframe(
@@ -232,7 +233,7 @@ st.dataframe(
     use_container_width=True,
     column_config={
         "jogador" : "Jogador",
-        "titulos" : st.column_config.NumberColumn("⚽ Gols", format= "%d"),
+        "titulos" : st.column_config.NumberColumn("🏆 Títulos", format= "%d"),
         "jogos": "Jogos",
     },
     hide_index=True
