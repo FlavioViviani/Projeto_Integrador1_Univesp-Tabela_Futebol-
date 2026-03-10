@@ -16,7 +16,7 @@ def init_db():
               (id SERIAL PRIMARY KEY, data DATE, campeao VARCHAR(50), pontos_azul INTEGER, pontos_vermelho INTEGER, pontos_preto INTEGER)''')
     
     c.execute('''CREATE TABLE IF NOT EXISTS stats_jogadores
-              partida_id INTEGER, jogador VARCHAR(100), time VARCHAR(50), gols INTEGER DEFAULT 0, FOREIGN KEY(partida_id) REFERENCES partidas(id))''')
+              (partida_id INTEGER, jogador VARCHAR(100), time VARCHAR(50), gols INTEGER DEFAULT 0, FOREIGN KEY(partida_id) REFERENCES partidas(id))''')
     
     conn.commit()
     conn.close()
@@ -187,7 +187,7 @@ if not df_stats.empty:
     df_completo = pd.merge(df_stats, df_partidas, left_on = 'partida_id', right_on = 'id')
 
     st.markdown("---")
-    col_filtro, col_vazia = st.columns(['1, 2'])
+    col_filtro, col_vazia = st.columns([1, 2])
 
     with col_filtro:
         lista_meses = sorted(df_completo['periodo'].unique().astype(str), reverse = True)
@@ -239,7 +239,7 @@ st.dataframe(
 )
 
 if not tabela_geral.empty:
-    col1 = st.columns(1)
+    col1 = st.columns(1)[0]
     with col1:
         st.caption("Artilharia do Período")
         st.bar_chart(ranking_gols.set_index('jogador').head(5))
